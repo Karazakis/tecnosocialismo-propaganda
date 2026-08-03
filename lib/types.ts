@@ -1,0 +1,11 @@
+export type Role="owner"|"admin"|"coordinator"|"contributor"|"observer";
+export type Actor={id:string;name:string;email:string;role:Role;status:"active"|"suspended";areas:string[];addedAt:string;level:number;points:number;permissions:string[];propagandaPermissions:string[]};
+export type Access={state:"authorized";actor:Actor}|{state:"unauthenticated"}|{state:"denied";reason?:"level"|"membership"};
+export type Metrics={published:number;impressions:number;interactions:number;shares:number;clicks:number;activeEvents:number;connectedChannels:number};
+export type Content={id:string;campaignId?:string|null;format:"card"|"post"|"thread"|"video"|"message";contentType:"political"|"editorial"|"community";title:string;body:string;callToAction:string;politicalDisclosure:boolean;status?:"draft"|"review"|"approved"|"scheduled"|"published"|"archived";channels:string[];scheduledAt:string|null;authorName?:string;metrics:Record<string,number>;createdAt:string|null;updatedAt?:string|null};
+export type EventItem={id:string;socialEventId:string|null;title:string;description:string;propagandaComponent:string;location:string;startsAt:string|null;status?:"draft"|"approved"|"published"|"completed"|"cancelled";channels:string[]};
+export type Campaign={id:string;title:string;objective:string;audience:string;status:"draft"|"active"|"paused"|"completed";createdAt:string|null;updatedAt:string|null};
+export type Channel={id:string;name:string;platform:string;externalHandle:string;mode:"manual"|"oauth"|"opt-in-feed";status:"draft"|"connected"|"paused";cadence:string;autoGeneration:boolean;editorialMix:{political:number;editorial:number;community:number};transparencyNote:string};
+export type Activity={id:string;actorId:string;actorName:string;kind:"share"|"event"|"outreach"|"report"|"production";title:string;evidence:string;status:"pending"|"verified"|"rejected";points:number;createdAt:string|null;verifiedAt:string|null};
+export type PublicData={content:Content[];events:EventItem[];metrics:Metrics;territories:{name:string;reach:number;trend:string}[]};
+export type Dashboard={actor:Actor;metrics:Metrics;campaigns:Campaign[];content:Content[];events:EventItem[];channels:Channel[];activities:Activity[]};
