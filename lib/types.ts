@@ -1,5 +1,6 @@
 export type Role="owner"|"admin"|"coordinator"|"contributor"|"observer";
-export type Actor={id:string;name:string;email:string;role:Role;status:"active"|"suspended";areas:string[];addedAt:string;level:number;points:number;permissions:string[];propagandaPermissions:string[]};
+export type PropagandaProgression={level:number;stage:string;label:string;depth:number;description:string;capabilities:string[];nextLevel:number|null};
+export type Actor={id:string;name:string;email:string;role:Role;status:"active"|"suspended";areas:string[];addedAt:string;level:number;points:number;permissions:string[];propagandaPermissions:string[];propagandaProfile:PropagandaProgression};
 export type Access={state:"authorized";actor:Actor}|{state:"unauthenticated"}|{state:"denied";reason?:"level"|"membership"};
 export type Metrics={published:number;impressions:number;interactions:number;shares:number;clicks:number;activeEvents:number;connectedChannels:number};
 export type Content={id:string;campaignId?:string|null;format:"card"|"post"|"thread"|"video"|"message";contentType:"political"|"editorial"|"community";title:string;body:string;callToAction:string;politicalDisclosure:boolean;status?:"draft"|"review"|"approved"|"scheduled"|"published"|"archived";channels:string[];scheduledAt:string|null;authorName?:string;metrics:Record<string,number>;createdAt:string|null;updatedAt?:string|null};
@@ -8,4 +9,5 @@ export type Campaign={id:string;title:string;objective:string;audience:string;st
 export type Channel={id:string;name:string;platform:string;externalHandle:string;mode:"manual"|"oauth"|"opt-in-feed";status:"draft"|"connected"|"paused";cadence:string;autoGeneration:boolean;editorialMix:{political:number;editorial:number;community:number};transparencyNote:string};
 export type Activity={id:string;actorId:string;actorName:string;kind:"share"|"event"|"outreach"|"report"|"production";title:string;evidence:string;status:"pending"|"verified"|"rejected";points:number;createdAt:string|null;verifiedAt:string|null};
 export type PublicData={content:Content[];events:EventItem[];metrics:Metrics;territories:{name:string;reach:number;trend:string}[]};
-export type Dashboard={actor:Actor;metrics:Metrics;campaigns:Campaign[];content:Content[];events:EventItem[];channels:Channel[];activities:Activity[]};
+export type GuidedTemplate={id:string;title:string;body:string;callToAction:string;contentType:"political"|"editorial"|"community"};
+export type Dashboard={actor:Actor;progression:PropagandaProgression;guidedTemplates:GuidedTemplate[];metrics:Metrics;campaigns:Campaign[];content:Content[];events:EventItem[];channels:Channel[];activities:Activity[]};
